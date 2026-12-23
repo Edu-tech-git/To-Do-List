@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة ايديو تك - 3 أسابيع</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIu2YXYXYp9mE2KfYqiDYqtiu2KfZhiDYqNin2YXYqSDYp9mE2KfYqCDYp9mE2KfYqSDYp9mE2KfYqSIsCiAgInNob3J0X25hbWUiOiAiRURVIFRFQ0giLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzBmMTcyYSIsCiAgInRoZW1lX2NvbG9yIjogIiMwZjE3MmEiCn0=">
+<style>
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#0f172a;color:#fff;padding:16px;padding-bottom:80px}
+h1{font-size:22px;text-align:center}
+h1 span{color:#22c55e}
+.progress{background:#1e293b;border-radius:20px;height:14px;overflow:hidden;margin:12px 0}
+.bar{height:100%;background:linear-gradient(90deg,#22c55e,#06b6d4);width:0%;transition:.4s}
+#pct{text-align:center;font-weight:700;margin-bottom:16px}
+.week{background:#1e293b;border-radius:16px;padding:14px;margin-bottom:14px;border:1px solid #334155}
+.week h2{margin:0 0 4px;font-size:18px}
+.week p{margin:0 0 10px;color:#94a3b8;font-size:13px}
+.task{display:flex;gap:10px;align-items:flex-start;background:#0f172a;padding:11px;border-radius:12px;margin-bottom:8px}
+.task input{width:22px;height:22px;accent-color:#22c55e;margin-top:2px}
+.task label{font-size:15px;line-height:1.5;flex:1}
+.task.done{opacity:.5}
+.task.done label{text-decoration:line-through}
+button{position:fixed;bottom:16px;left:16px;right:16px;background:#ef4444;color:#fff;border:0;padding:14px;border-radius:14px;font-size:16px;font-weight:700}
+</style>
+</head>
+<body>
+<h1>🎯 خطة <span>EDU TECH</span><br>3 أسابيع قبل الخدمة</h1>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="pct">0% مكتمل</div>
+<div id="list"></div>
+<button onclick="resetAll()">إعادة تعيين الكل</button>
+<script>
+const data=[
+{title:"📌 الأسبوع 1: باقة الصيانة",sub:"الأسهل - لازم يتقفل الأول",tasks:["تجميع 5 إلى 7 اسكربتات وأدوات صيانة وتنظيف ويندوز مجربة","كتابة ملف شرح الاستخدام + قائمة فحص اللابتوب المستعمل","ضغط الباقة ورفعها على Google Drive أو Gumroad","تجهيز رسالة الدفع (إنستاباي / فودافون كاش)"]},
+{title:"📌 الأسبوع 2: كتيّب الإنجليزي التقني",sub:"المتوسط",tasks:["حصر أهم 50 مصطلح وجملة في البرمجة والـ IT والفريلانس","كتابة المعنى العملي ومثال استخدام واضح لكل مصطلح","تنسيق الكتيّب وتصديره PDF ورفعه كمنتج تاني"]},
+{title:"📌 الأسبوع 3: مصنع الـ 12 فيديو",sub:"الأصعب - ممنوع تبدأ فيه قبل تقفيل 1 و 2",tasks:["كتابة 12 فكرة سريعة (6 صيانة + 6 إنجليزي)","تصوير وتسجيل الـ 12 فيديو دفعة واحدة (30-45 ثانية)","مونتاج سريع وجدولة نشر فيديو كل 3 أيام أوتوماتيك"]}
+];
+let saved=JSON.parse(localStorage.getItem('edu_tasks')||'{}');
+const list=document.getElementById('list');
+data.forEach((w,wi)=>{
+  let div=document.createElement('div');div.className='week';
+  div.innerHTML=`<h2>${w.title}</h2><p>${w.sub}</p>`;
+  w.tasks.forEach((t,ti)=>{
+    let id=wi+'-'+ti;let checked=saved[id]?'checked':'';
+    let taskDiv=document.createElement('div');taskDiv.className='task '+(saved[id]?'done':'');
+    taskDiv.innerHTML=`<input type="checkbox" id="${id}" ${checked}><label for="${id}">${t}</label>`;
+    taskDiv.querySelector('input').onchange=e=>{saved[id]=e.target.checked;localStorage.setItem('edu_tasks',JSON.stringify(saved));taskDiv.classList.toggle('done',e.target.checked);update()};
+    div.appendChild(taskDiv);
+  });
+  list.appendChild(div);
+});
+function update(){let total=document.querySelectorAll('input').length;let done=document.querySelectorAll('input:checked').length;let p=Math.round(done/total*100);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').innerText=p+'% مكتمل - '+done+' من '+total+' مهمة';}
+function resetAll(){if(confirm('متأكد تمسح كل التقدم؟')){localStorage.removeItem('edu_tasks');location.reload();}}
+update();
+</script>
+</body>
+</html>
